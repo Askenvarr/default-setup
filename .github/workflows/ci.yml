@@ -1,0 +1,32 @@
+# .github/workflows/ci.yml
+name: CI
+
+on:                            # DÉCLENCHEUR
+  push:
+  pull_request:
+
+jobs:
+  verifier:                    # un seul chantier
+    runs-on: ubuntu-latest     # MACHINE VIERGE
+    steps:
+      - uses: actions/checkout@v7           # 1. récupère ton code
+
+      - name: Installer uv
+        uses: astral-sh/setup-uv@v8.1.0     # 2. installe uv (+ cache)
+        with:
+          enable-cache: true
+
+      - name: Python + dépendances verrouillées
+        run: uv sync --locked --dev         # 3. recrée l'env EXACT
+
+      - name: Lint
+        run: uv run ruff check              # 4. défauts
+
+      - name: Format vérifié
+        run: uv run ruff format --check      # 5. mise en forme
+
+      - name: Types
+        run: uv run ty check                # 6. typage
+
+      - name: Tests
+        run: uv run pytest                  # 7. comportements
