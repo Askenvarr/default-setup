@@ -1,0 +1,18 @@
+# ── Python ───────────────────────────────────────────────
+__pycache__/
+*.py[cod]
+.venv/
+
+# ── Caches d'outils qualité ──────────────────────────────
+.ruff_cache/
+.pytest_cache/
+.mypy_cache/
+
+# ── Couche agentique ─────────────────────────────────────
+# Source de vérité des skills = .agents/skills/ (commitée).
+# .claude/skills/ est une VUE générée (symlinks) — un artefact,
+# comme .venv. On la régénère avec `setup-matt-pocock-skills`,
+# on ne la commite pas (fragile sous Windows : core.symlinks=false).
+.claude/skills/
+# Worktrees git locaux (ex. le worktree d'installation des skills).
+.claude/worktrees/
