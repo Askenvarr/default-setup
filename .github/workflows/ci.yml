@@ -30,3 +30,20 @@ jobs:
 
       - name: Tests
         run: uv run pytest                  # 7. comportements
+
+  pre-commit:
+    runs-on: ubuntu-latest
+
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Install uv and Python
+        uses: astral-sh/setup-uv@v8.1.0
+        with:
+          enable-cache: true
+
+      - name: Python + dépendances verrouillées
+        run: uv sync --locked --dev
+
+      - name: Pre-commit
+        run: uv run pre-commit run --all-files
